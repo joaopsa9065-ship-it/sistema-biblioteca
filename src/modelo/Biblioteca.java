@@ -7,6 +7,7 @@ import java.util.List;
 import excecoes.ItemIndisponivelException;
 import excecoes.LimiteDeEmprestimosException;
 import excecoes.NaoEncontradoException;
+import excecoes.OperacaoInvalidaException;
 
 public class Biblioteca {
     private List<ItemAcervo> itens;
@@ -73,6 +74,24 @@ public class Biblioteca {
             }
         }
         throw new NaoEncontradoException("Nenhum empréstimo ativo encontrado para o item '" + codigoItem + "'.");
+    }
+    
+    public void removerItem(String codigo) throws NaoEncontradoException, OperacaoInvalidaException {
+        ItemAcervo item = buscarItem(codigo);
+        if (!item.isDisponivel()) {
+            throw new OperacaoInvalidaException(
+                    "Não é possível remover '" + item.getTitulo() + "' porque o item está emprestado.");
+        }
+        itens.remove(item);
+    }
+
+    public void removerUsuario(String matricula) throws NaoEncontradoException, OperacaoInvalidaException {
+        Usuario usuario = buscarUsuario(matricula);
+        if (!usuario.getEmprestimosAtivos().isEmpty()) {
+            throw new OperacaoInvalidaException(
+                    "Não é possível remover '" + usuario.getNome() + "' porque há empréstimos ativos.");
+        }
+        usuarios.remove(usuario);
     }
 
     public List<ItemAcervo> listarAcervo() {

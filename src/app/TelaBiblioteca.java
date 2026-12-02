@@ -20,6 +20,7 @@ import javax.swing.JTextField;
 import excecoes.ItemIndisponivelException;
 import excecoes.LimiteDeEmprestimosException;
 import excecoes.NaoEncontradoException;
+import excecoes.OperacaoInvalidaException;
 import modelo.Biblioteca;
 import modelo.DVD;
 import modelo.Emprestimo;
@@ -30,12 +31,9 @@ import modelo.TipoUsuario;
 import modelo.Usuario;
 
 public class TelaBiblioteca extends JFrame {
-    /**
-	 * 
-	 */
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	private final Biblioteca biblioteca;
+    private final Biblioteca biblioteca;
 
     private JTextArea areaAcervo;
     private JTextArea areaUsuarios;
@@ -72,6 +70,7 @@ public class TelaBiblioteca extends JFrame {
         JLabel lblExtra2 = new JLabel("ISBN:");
         JTextField txtExtra2 = new JTextField();
         JButton btnCadastrar = new JButton("Cadastrar Item");
+        JButton btnRemover = new JButton("Remover Item");
 
         cbTipo.addActionListener(e -> {
             String tipo = (String) cbTipo.getSelectedItem();
@@ -130,6 +129,26 @@ public class TelaBiblioteca extends JFrame {
             }
         });
 
+        btnRemover.addActionListener(e -> {
+            String codigo = JOptionPane.showInputDialog(this, "Informe o código do item a remover:");
+            if (codigo == null || codigo.trim().isEmpty()) {
+                return;
+            }
+
+            try {
+                biblioteca.removerItem(codigo.trim());
+                atualizarListagens();
+                JOptionPane.showMessageDialog(this, "Item removido com sucesso!");
+            } catch (NaoEncontradoException | OperacaoInvalidaException ex) {
+                JOptionPane.showMessageDialog(this, ex.getMessage(),
+                        "Não foi possível remover", JOptionPane.ERROR_MESSAGE);
+            }
+        });
+
+        JPanel painelBotoes = new JPanel(new FlowLayout(FlowLayout.RIGHT, 5, 0));
+        painelBotoes.add(btnCadastrar);
+        painelBotoes.add(btnRemover);
+
         form.add(new JLabel("Tipo de Item:"));
         form.add(cbTipo);
         form.add(new JLabel("Código:"));
@@ -141,7 +160,7 @@ public class TelaBiblioteca extends JFrame {
         form.add(lblExtra2);
         form.add(txtExtra2);
         form.add(new JLabel(""));
-        form.add(btnCadastrar);
+        form.add(painelBotoes);
 
         areaAcervo = new JTextArea();
         areaAcervo.setEditable(false);
@@ -161,6 +180,7 @@ public class TelaBiblioteca extends JFrame {
         JTextField txtMatricula = new JTextField();
         JComboBox<TipoUsuario> cbPerfil = new JComboBox<>(TipoUsuario.values());
         JButton btnCadastrar = new JButton("Cadastrar Usuário");
+        JButton btnRemover = new JButton("Remover Usuário");
 
         btnCadastrar.addActionListener(e -> {
             String nome = txtNome.getText().trim();
@@ -180,6 +200,26 @@ public class TelaBiblioteca extends JFrame {
             JOptionPane.showMessageDialog(this, "Usuário cadastrado com sucesso!");
         });
 
+        btnRemover.addActionListener(e -> {
+            String matricula = JOptionPane.showInputDialog(this, "Informe a matrícula do usuário a remover:");
+            if (matricula == null || matricula.trim().isEmpty()) {
+                return;
+            }
+
+            try {
+                biblioteca.removerUsuario(matricula.trim());
+                atualizarListagens();
+                JOptionPane.showMessageDialog(this, "Usuário removido com sucesso!");
+            } catch (NaoEncontradoException | OperacaoInvalidaException ex) {
+                JOptionPane.showMessageDialog(this, ex.getMessage(),
+                        "Não foi possível remover", JOptionPane.ERROR_MESSAGE);
+            }
+        });
+
+        JPanel painelBotoes = new JPanel(new FlowLayout(FlowLayout.RIGHT, 5, 0));
+        painelBotoes.add(btnCadastrar);
+        painelBotoes.add(btnRemover);
+
         form.add(new JLabel("Nome:"));
         form.add(txtNome);
         form.add(new JLabel("Matrícula:"));
@@ -187,7 +227,7 @@ public class TelaBiblioteca extends JFrame {
         form.add(new JLabel("Perfil:"));
         form.add(cbPerfil);
         form.add(new JLabel(""));
-        form.add(btnCadastrar);
+        form.add(painelBotoes);
 
         areaUsuarios = new JTextArea();
         areaUsuarios.setEditable(false);
