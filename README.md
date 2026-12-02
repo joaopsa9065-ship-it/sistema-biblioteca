@@ -4,7 +4,7 @@ Sistema de gerenciamento de biblioteca desenvolvido em Java aplicando encapsulam
 
 ## Estrutura de Pacotes
 - `modelo`: `ItemAcervo` (abstrata), `Livro`, `Revista`, `DVD`, `TipoUsuario`, `Usuario`, `Emprestimo` e `Biblioteca`.
-- `excecoes`: `ItemIndisponivelException`, `LimiteDeEmprestimosException` e `NaoEncontradoException`.
+- `excecoes`: `ItemIndisponivelException`, `LimiteDeEmprestimosException`, `NaoEncontradoException` e `OperacaoInvalidaException`.
 - `app`: `TelaBiblioteca` (interface gráfica Swing) e `Main`.
 
 ## Funcionalidades
